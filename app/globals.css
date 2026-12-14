@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine: #481F27;
+  --color-wine-900: #33151B;
+  --color-cream: #F4EFE6;
+  --color-paper: #EBE3D5;
+  --color-bark: #29211D;
+  --color-gold: #B69A68;
+  --color-ash: #7C6F66;
+}
+
+@theme inline {
+  --font-logo: var(--font-bodoni), Georgia, serif;
+  --font-serif: var(--font-serif-ka), Georgia, serif;
+  --font-sans: var(--font-sans-ka), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-bark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-gold); color: var(--color-bark); }
+
+/* Tall, condensed Georgian serif for headlines (Noto Serif Georgian width axis) */
+.headline {
+  font-family: var(--font-serif);
+  font-stretch: 72%;
+  font-weight: 460;
+  letter-spacing: -0.005em;
+  line-height: 1.05;
+}
+
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.price { font-family: var(--font-logo); font-variant-numeric: lining-nums tabular-nums; }
+
+/* Dotted leader between dish name and price */
+.leader { flex: 1; border-bottom: 1px dotted currentColor; opacity: 0.35; transform: translateY(-0.3em); min-width: 1.5rem; }
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 1s ease, transform 1s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@keyframes hero-in { from { opacity: 0; transform: scale(1.06); } to { opacity: 1; transform: scale(1); } }
+.hero-in { animation: hero-in 2.4s cubic-bezier(.2,.7,.2,1) both; }
+
+input, select, textarea { font: inherit; }
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); cursor: pointer; }
+
+:focus-visible { outline: 1.5px solid var(--color-gold); outline-offset: 3px; }
